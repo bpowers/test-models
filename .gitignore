@@ -8,6 +8,6 @@
 *~
 *.isdb
 *.py
-.~lock.*#
+.~*
 editor.aud
 samples/pendulum/Untitled.cin
