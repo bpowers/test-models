@@ -6,9 +6,9 @@
         <product lang="en">Vensim, xmutil</product>
     </header>
     <sim_specs method="Euler" time_units="Month" isee:sim_duration="0">
-        <start>0.000000</start>
-        <stop>10.000000</stop>
-        <dt>1.000000</dt>
+        <start>0</start>
+        <stop>10</stop>
+        <dt>1</dt>
     </sim_specs>
     <model_units>
         <unit name="Dollar">
@@ -43,22 +43,24 @@
     <model>
         <variables>
             <aux name="Outer Single Inner Multiple">
-                <eqn>INIT(pulse(constant, 2))</eqn>
+                <eqn>INIT(( IF TIME &gt;= (constant) AND TIME &lt; ((constant) + MAX(DT,2)) THEN 1 ELSE 0 ))</eqn>
             </aux>
-            <aux name="Outer Multiple Middle Multiple Inner Single">
-                <eqn>SMTHN(DELAY3(Time, ABS(constant)),constant,2,1)</eqn>
-            </aux>
-            <aux name="Outer Multiple Inner Single">
-                <eqn>DELAY1(Time, constant)</eqn>
-            </aux>
-            <aux name="Outer Multiple Inner Multiple">
-                <eqn>DELAY1(Time, MODULO(constant, 4))</eqn>
+            <aux name="constant">
+                <eqn>29</eqn>
             </aux>
             <aux name="Outer Multiple Middle Multiple Inner Multiple">
                 <eqn>SMTHN(DELAY3(Time, MODULO(constant, 3)),constant,2,1)</eqn>
             </aux>
-            <aux name="constant">
-                <eqn>29</eqn>
+            <aux name="Outer Multiple Middle Multiple Inner Single">
+                <eqn>SMTHN(DELAY3(Time, ABS(constant)),constant,2,1)</eqn>
+            </aux>
+            <aux name="Outer Multiple Inner Multiple">
+                <isee:delay_aux/>
+                <eqn>DELAY1(Time, MODULO(constant, 4))</eqn>
+            </aux>
+            <aux name="Outer Multiple Inner Single">
+                <isee:delay_aux/>
+                <eqn>DELAY1(Time, constant)</eqn>
             </aux>
         </variables>
         <views>
@@ -105,9 +107,9 @@
                     <from>constant</from>
                     <to>Outer_Single_Inner_Multiple</to>
                 </connector>
-                <connector uid="38" angle="90">
-                    <from>DT</from>
-                    <to>DT</to>
+                <connector uid="17" angle="139.86923127120338">
+                    <from>Time</from>
+                    <to>Outer_Single_Inner_Multiple</to>
                 </connector>
             </view>
         </views>
